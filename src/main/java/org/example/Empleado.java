@@ -18,6 +18,7 @@ public class Empleado {
     public String getRol() { return rol; }
     public double getSalario() { return salario; }
 
+    public void setSalario(double salario) { this.salario = salario; }
 
     @Override
     public String toString() {
