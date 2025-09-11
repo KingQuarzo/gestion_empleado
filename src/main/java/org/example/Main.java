@@ -1,6 +1,5 @@
 package org.example;
 
-import java.util.Arrays;
 import java.util.Scanner;
 
 public class Main {
@@ -8,72 +7,55 @@ public class Main {
     static final String MENU_OPCIONES = """
             1. Agregar articulo
             2. Eliminar articulo
-            3. Listar articulos
+            3. Listar inventario
             4. Buscar articulo
-            5. Agregar empleado
-            6. Eliminar empleado
-            7. Listar empleados
-            8. Buscar empleado
-            9. Pagar nomina
-            10. Salir
+            5. Listar historial de ventas
+            6. Agregar empleado
+            7. Eliminar empleado
+            8. Listar empleados
+            9. Buscar empleado
+            10. Pagar nomina
+            11. Pagar nomina total
+            12. Agregar articulo a carrito
+            13. Eliminar articulo de carrito
+            14. Listar articulos de carrito
+            15. Buscar articulo en carrito
+            16. Vender
+            17. Salir
             """;
 
-    public static Empleado crearEmpleado() {
-        Scanner scanner = new Scanner(System.in);
-        System.out.println("Ingrese el ID del empleado:");
-        String id = scanner.nextLine();
-        System.out.println("Ingrese el nombre del empleado:");
-        String nombre = scanner.nextLine();
-        System.out.println("Ingrese el rol del empleado:");
-        String rol = scanner.nextLine();
-        System.out.println("Ingrese el salario del empleado:");
-        double salario = scanner.nextDouble();
-        return new Empleado(id, nombre, rol, salario);
-    }
-
-    public static void agregarEmpleado(Nomina nomina) {
-        Empleado empleado = crearEmpleado();
-        nomina.agregarEmpleado(empleado);
-    }
-
     public static void main(String[] args) {
-        // Crear administrador y la caja
-        Caja caja1 = new Caja();
-        Caja caja2 = new Caja(1000000);
-
-        Empleado admin = new Empleado("E001", "Laura Sánchez", "Administrador", 2000000);
-        Nomina nomina = new Nomina(admin, caja1);
-
-        // Crear otros empleados
-        Empleado cajero = new Empleado("E002", "Carlos Pérez", "Cajero", 1200000);
-        Empleado vendedor = new Empleado("E003", "Ana López", "Vendedor", 1100000);
-
-
-        // Agregar empleados al sistema
-        nomina.agregarEmpleado(cajero);
-        nomina.agregarEmpleado(vendedor);
-
-        // Crea artículos
-        Articulo art1 = new Articulo("A001", "Laptop", 1500, 5);
-        Articulo art2 = new Articulo("A002", "Mouse", 20, 50);
 
         String opcion = ofrecerOpciones();
+        Caja caja = new Caja();
+        Venta venta = new Venta();
 
-        while (!opcion.equals("10")) {
+        Nomina nomina = new Nomina(caja);
+        while (!opcion.equals("17")) {
             switch (opcion) {
-                case "1" -> System.out.println("Building");
-                case "2" -> System.out.println("Building");
-                case "3" -> System.out.println("Building");
-                case "4" -> System.out.println("Building");
-                case "5" -> agregarEmpleado(nomina);
-                case "6" -> System.out.println("Building");
-                case "7" -> nomina.listarEmpleados();
+                case "1" -> caja.agregarArticulo();
+                case "2" -> caja.eliminarArticuloInventario();
+                case "3" -> caja.listarInventario();
+                case "4" -> caja.buscarArticulo();
+                case "5" -> caja.listarHistorial();
+                case "6" -> nomina.agregarEmpleado();
+                case "7" -> nomina.eliminarEmpleado();
+                case "8" -> nomina.listarEmpleados();
+                case "9" -> nomina.buscarEmpleadoID();
+                case "10" -> nomina.pagarNominaEmpleadoID();
+                case "11" -> nomina.pagarNominaTotal();
+                case "12" -> venta.agregarArticuloID(caja);
+                case "13" -> venta.eliminarArticuloID();
+                case "14" -> venta.listarArticulos();
+                case "15" -> venta.mostrarArticulo();
+                case "16" -> venta.vender(caja);
                 default -> ofrecerOpciones();
             }
             opcion = ofrecerOpciones();
         }
 
     }
+
 
     public static String ofrecerOpciones() {
         System.out.println("\n\nBienvenido a la tienda :");

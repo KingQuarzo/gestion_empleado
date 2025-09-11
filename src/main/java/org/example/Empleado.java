@@ -1,5 +1,7 @@
 package org.example;
 
+import java.util.Scanner;
+
 public class Empleado {
     private String id;
     private String nombre;
@@ -19,6 +21,19 @@ public class Empleado {
     public double getSalario() { return salario; }
 
     public void setSalario(double salario) { this.salario = salario; }
+
+    public static Empleado crearEmpleado() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Ingrese el ID del empleado:");
+        String id = scanner.nextLine();
+        System.out.println("Ingrese el nombre del empleado:");
+        String nombre = scanner.nextLine();
+        System.out.println("Ingrese el rol del empleado:");
+        String rol = scanner.nextLine();
+        System.out.println("Ingrese el salario del empleado:");
+        double salario = scanner.nextDouble();
+        return new Empleado(id, nombre, rol, salario);
+    }
 
     @Override
     public String toString() {

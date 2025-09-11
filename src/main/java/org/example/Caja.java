@@ -1,23 +1,16 @@
 package org.example;
 
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
+
+import static org.example.Articulo.crearArticulo;
+import static org.example.Utils.capturarID;
 
 public class Caja {
 
     private List<Venta> historial;
+    private List<Articulo> inventario;
     private double fondo;
-
-    public Caja() {
-        this.historial = new ArrayList<>();
-        this.fondo = 0;
-    }
-
-    public Caja(double fondo) {
-        this.historial = new ArrayList<>();
-        this.fondo = 0;
-    }
 
     public List<Venta> getHistorial() {
         return historial;
@@ -27,23 +20,59 @@ public class Caja {
         return fondo;
     }
 
-
-    public void agregarVenta(Caja venta) {
-        this.historial.addAll(venta.getHistorial());
-        this.fondo += venta.getFondo();
+    public List<Articulo> getInventario() {
+        return inventario;
     }
 
-    public void realizarVenta(Venta venta) {
-        venta.setFecha(new Date().toString());
-        this.historial.add(venta);
-        this.fondo += venta.getTotal();
+    public void setInventario(List<Articulo> inventario) {
+        this.inventario = inventario;
     }
 
-    public void consultarEnHistorial(String fecha) {
-        historial.stream().filter(venta -> fecha.equals(venta.getFecha())).forEach(System.out::println);
+    public Caja() {
+        this.historial = new ArrayList<>();
+        this.inventario = new ArrayList<>();
+        this.fondo = 100000;
     }
-    public void listarHistorial(){
-        this.historial.forEach(System.out::println);
+
+    public void setFondo(double fondo) {
+        this.fondo = fondo;
+    }
+
+    public void listarHistorial() {
+        if(!this.historial.isEmpty()) {
+            this.historial.forEach(System.out::println);
+        }else {
+            System.out.println("No hay ventas en el historial");
+        }
+    }
+
+    public void listarInventario() {
+        if(!this.inventario.isEmpty()) {
+            this.inventario.forEach(System.out::println);
+        }else {
+            System.out.println("No hay articulos en el inventario");
+        }
+    }
+
+    public void agregarArticulo(){
+        Articulo articulo = crearArticulo();
+        this.inventario.add(articulo);
+        System.out.println("Se agrego el articulo: " + articulo);
+    }
+
+    public void buscarArticulo(){
+        String id = capturarID();
+        System.out.println(this.inventario.stream().filter(art ->
+                art.getCodigo().equals(id)).findFirst().orElseThrow());
+    }
+
+    public void eliminarArticulosVenta(List<Articulo> articulosVenta){
+        this.inventario.removeAll(articulosVenta);
+    }
+
+    public void eliminarArticuloInventario(){
+        String id = capturarID();
+        this.inventario.removeIf(art -> art.getCodigo().equals(id));
     }
 
 }
