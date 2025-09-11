@@ -25,18 +25,17 @@ public class Nomina {
     }
 
     public Empleado buscarEmpleado(String id) {
-        return empleados.stream()
-                .filter(emp -> emp.getId().equals(id))
-                .findFirst()
-                .orElse(null);
+        return empleados.stream().filter(emp -> emp.getId().equals(id)).findFirst().orElseThrow();
     }
 
-    public void pagarTotalNomina() {
-        System.out.println("💰 Pagando nómina a todos los empleados:");
+    public void pagarNominaTotal() {
+        empleados.forEach(emp -> pagarNominaEmpleado(emp.getId()));
+    }
+
+    public void pagarNominaEmpleado(String id) {
         //TODO pagar nomina
-        for (Empleado emp : empleados) {
-            System.out.println("- " + emp.getNombre() + " recibió $" + emp.getSalario());
-        }
+        Empleado emp = buscarEmpleado(id);
+        System.out.println("- " + emp.getNombre() + " recibió $" + emp.getSalario());
     }
 
     public void listarEmpleados() {
