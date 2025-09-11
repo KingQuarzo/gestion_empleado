@@ -20,6 +20,14 @@ public class Main {
         // Crea artículos
         Articulo art1 = new Articulo("A001", "Laptop", 1500, 5);
         Articulo art2 = new Articulo("A002", "Mouse", 20, 50);
+        menu();
+    }
 
+    public static void menu(){
+        System.out.println("Bienvenido al gestor de Caja y Nomina \n" +
+                "1. Empleados \n" +
+                "2. Productos \n" +
+                "3. Caja \n" +
+                "4. Nomina \n");
     }
 }
