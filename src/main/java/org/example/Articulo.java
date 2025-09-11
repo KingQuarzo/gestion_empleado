@@ -1,33 +1,40 @@
 package org.example;
 
+import java.util.Scanner;
+
 public class Articulo {
     private String codigo;
     private String nombre;
     private double precio;
-    private int stock;
 
-    public Articulo(String codigo, String nombre, double precio, int stock) {
+
+    public Articulo(String codigo, String nombre, double precio) {
         this.codigo = codigo;
         this.nombre = nombre;
         this.precio = precio;
-        this.stock = stock;
+
+    }
+    public static Articulo crearArticulo() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Ingrese el ID del articulo:");
+        String id = scanner.nextLine();
+        System.out.println("Ingrese el nombre del articulo:");
+        String nombre = scanner.nextLine();
+        System.out.println("Ingrese el precio del articulo:");
+        double precio = scanner.nextDouble();
+        return new Articulo(id, nombre, precio);
     }
 
-    public String getCodigo() { return codigo; }
-    public String getNombre() { return nombre; }
-    public double getPrecio() { return precio; }
-    public int getStock() { return stock; }
+    public String getCodigo() {
+        return codigo;
+    }
 
-    public void disminuirStock(int cantidad) {
-        if (cantidad <= stock) {
-            stock -= cantidad;
-        } else {
-            throw new IllegalArgumentException("Stock insuficiente");
-        }
+    public double getPrecio() {
+        return precio;
     }
 
     @Override
     public String toString() {
-        return nombre + " - $" + precio + " (Stock: " + stock + ")";
+        return "#" + codigo + " - " + nombre + " - $" + precio;
     }
 }
